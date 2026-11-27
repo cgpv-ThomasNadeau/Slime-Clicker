@@ -48,3 +48,10 @@ function storage() {
     localStorage.setItem("gelps", gelps);
     localStorage.setItem("gelpc", gelpc);
 }
+
+const secret = document.getElementById("secret");
+secret.addEventListener("click", secretf)
+function secretf() {
+    const body = document.querySelector("body")
+    body.classList.toggle("secretback")
+}

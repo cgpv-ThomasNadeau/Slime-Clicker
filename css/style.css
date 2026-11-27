@@ -52,3 +52,11 @@ hr {
     height: 90%;
     margin: auto;
 }
+
+.secretback{
+    background-image: url(../assets/images/bongo-cat.gif) !important;
+}
+
+#secret{
+    opacity: 0
+}
