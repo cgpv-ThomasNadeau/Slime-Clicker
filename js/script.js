@@ -46,15 +46,19 @@ function buyCurseur(){
     nbCursor += 1;
     gelpc = nbUpgrade + 1;
     gelps = gelpc * nbCursor;
+    prixCurseur = CalculPrixCurseur();
+    prixUpgrade = CalculPrixUpgrade();
     Affichage();
     areYouPoor();
 }
 
 function buyUpgrade(){
-    gel -= prixCurseur;
+    gel -= prixUpgrade;
     nbUpgrade += 1;
     gelpc = nbUpgrade + 1;
     gelps = gelpc * nbCursor;
+    prixCurseur = CalculPrixCurseur();
+    prixUpgrade = CalculPrixUpgrade();
     Affichage();
     areYouPoor();
 }
