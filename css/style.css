@@ -29,6 +29,11 @@ body {
     align-items: center;
     height: 80%;
     margin: 15% auto 5% auto;
+    #nb-gel {
+        font-size: 2em;
+        color: rgb(69, 69, 174);
+        font-weight: bold;
+    }
     div{
         text-align: center;
         font-size: 1.3rem;
@@ -53,6 +58,55 @@ hr {
     margin: auto;
 }
 
+#Boutique{
+    display: flex;
+    flex-direction: column;
+    margin: 30px;
+    justify-content: space-between;
+    h1{
+        margin: 0;
+    }
+}
+
+.shop{
+    display: grid;
+    grid-template: 75px / 1fr 4fr 1fr ;
+    align-items: center;
+    height: 75px;
+    img {
+        height: inherit;
+    }
+    border: 2px solid rgb(153, 153, 153);
+    border-radius: 15px;
+    background: #22C1C3;
+    background: linear-gradient(0deg, rgba(34, 193, 195, 1) 52%, rgba(34, 195, 144, 1) 100%);
+}
+.text-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.rich:hover{
+    cursor: pointer;
+    transform: translate(1px);
+}
+
+.shop-text{
+    font-size: 1.25em;
+    font-weight:300;
+}
+
+.nb{
+    font-size: 3em;
+    color: rgb(84, 33, 132);
+}
+
+.prix{
+    color: rgb(83, 16, 119);
+}
+
 .secretback{
     background-image: url(../assets/images/bongo-cat.gif) !important;
 }
@@ -60,3 +114,21 @@ hr {
 #secret{
     opacity: 0
 }
+
+.poor {
+    opacity: 40%;
+}
+
+.footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu{
+    width: 35px;
+    background: #22C1C3;
+    background: linear-gradient(0deg, rgba(34, 193, 195, 1) 52%, rgba(34, 195, 144, 1) 100%);
+    border-radius: 10px;
+}
+
