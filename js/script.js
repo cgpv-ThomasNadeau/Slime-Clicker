@@ -31,7 +31,7 @@ Affichage();
 areYouPoor();
 
 slime.addEventListener("click", () => {clickAnimation(); clickSlime();});
-save.addEventListener('click', storage);
+save.addEventListener('click', () => { storage(); snackbar("Progression sauvegardée");} );
 CurseurHtml.addEventListener('click', () => { if (CurseurHtml.classList.contains("rich")) { buyCurseur()} });
 UpgradeHtml.addEventListener('click', () => { if (UpgradeHtml.classList.contains("rich")) { buyUpgrade()} });
 
@@ -135,3 +135,110 @@ function Affichage() {
     prixCurseurHtml.innerText = `${prixCurseur} gels`
     prixUpgradeHtml.innerText = `${prixUpgrade} gels`
 }
+
+function snackbar(message) {
+    var snackbar = document.getElementById("snackbar");
+    snackbar.innerText = message;
+    snackbar.className = "show";
+    setTimeout(function () { snackbar.className = snackbar.className.replace("show", ""); }, 2000);
+} 
+
+//#region code took online to make particles appear on click
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+
+const particleImage = new Image();
+particleImage.src = '../assets/images/Gel.webp';
+
+class Particle {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 10 + 5; // Width & height in pixels (15px to 40px)
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 6 + 2;
+
+        this.speedX = Math.cos(angle) * velocity;
+        this.speedY = Math.sin(angle) * velocity;
+
+        this.alpha = 1;
+        this.decay = Math.random() * 0.02 + 0.015;
+        this.gravity = 0.32;
+        this.friction = 0.93;
+
+        // Optional: Add random spin to each image
+        this.rotation = Math.random() * Math.PI * 2;
+        this.rotationSpeed = (Math.random() - 0.5) * 0.1;
+    }
+
+    update() {
+        this.speedX *= this.friction;
+        this.speedY *= this.friction;
+        this.speedY += this.gravity;
+
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.rotation += this.rotationSpeed;
+        this.alpha -= this.decay;
+    }
+
+    draw() {
+        // Only draw once the image has finished loading
+        if (!particleImage.complete) return;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+
+        // Move canvas origin to the particle's center to rotate smoothly
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+
+        // Draw the image centered on the coordinates
+        ctx.drawImage(
+            particleImage,
+            -this.size / 2,
+            -this.size / 2,
+            this.size,
+            this.size
+        );
+
+        ctx.restore();
+    }
+}
+
+let particles = [];
+
+slime.addEventListener('click', (event) => {
+    const particleCount = 15; // Slightly lower count works better for larger images
+    for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle(event.clientX, event.clientY));
+    }
+});
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+
+        if (particles[i].alpha <= 0) {
+            particles.splice(i, 1);
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+//#endregion
