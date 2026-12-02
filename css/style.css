@@ -1,8 +1,19 @@
 body {
-    background-image: url(../assets/images/background.png);
     background-size: cover;
     background-position: top;
     overflow: hidden;
+}
+
+.forest{
+    background-image: url(../assets/images/background.png);
+}
+
+.corrupt {
+    background-image: url(../assets/images/Corruption_background_1.webp);
+}
+
+.hallow {
+    background-image: url(../assets/images/hallow.jpg);
 }
 
 #zonejeu {
@@ -220,6 +231,20 @@ hr {
     }
 }
 
+dialog {
+    border: none;
+    border-radius: 8px;
+    padding: 1.5rem;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(2, 155, 250, 0.3);
+    background-color: #167f81;
+}
+
+/* L'arrière-plan assombri derrière la modale */
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
 #particleCanvas {
     position: fixed;
     top: 0;
@@ -230,4 +255,16 @@ hr {
     /* Lets clicks pass through to page content */
     z-index: 3;
     /* Keeps particles behind your text/elements */
+}
+
+.img-small{
+    width: 125px;
+    height: 125px;
+    border-radius: 10px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.selected{
+    border: 2px solid rgb(172, 182, 218);
 }

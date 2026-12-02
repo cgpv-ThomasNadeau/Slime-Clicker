@@ -10,7 +10,8 @@
         <script defer src="./js/script.js"></script>
     </head>
 
-    <body>
+    <body class="forest">
+
         <canvas id="particleCanvas"></canvas>
         <div id="zonejeu">
             <div id="slimezone">
@@ -22,7 +23,7 @@
             </div>
             <hr>
             <div id="Boutique">
-                <h1>Boutique</h1>
+                <h1 id="NomBoutique">Slime's forest</h1>
                 <div class="shop" id="curseur">
                     <img src="./assets/images/curseur-icon.png" alt="curseur-icon">
                     <div class="text-box">
@@ -54,6 +55,24 @@
         </div>
         <button id="secret">shhh</button>
         <div id="snackbar"></div>
+
+        <dialog id="maModale">
+            <h2>Config</h2>
+            <hr>
+            <span>nom de la boutique*:</span>
+            <input type="text" name="shopname" id="shopname">
+            <div style="font-size: 0.5em;">*laisser vide donne le nom de base</div>
+            <h2>background</h2>
+            <hr>
+            <br>
+            <img name="forest" class="selected img-small" src="./assets/images/background.png" alt="forest">
+            <img name="corrupt" class="img-small" src="./assets/images/Corruption_background_1.webp" alt="Corruption">
+            <img name="hallow" class="img-small" src="./assets/images/hallow.jpg" alt="hallow">
+            <br>
+            <button id="btnFermer">Fermer</button>
+            <button id="save-config">Save</button>
+        </dialog>
+
     </body>
 
 </html>

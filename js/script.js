@@ -9,6 +9,8 @@ const prixCurseurHtml = document.getElementById("prix-curseur");
 const prixUpgradeHtml = document.getElementById("prix-upgrade");
 const CurseurHtml = document.getElementById("curseur");
 const UpgradeHtml = document.getElementById("upgrade");
+const modale = document.getElementById('maModale');
+const backgrounds = document.querySelectorAll(".img-small");
 // sleep found on internet
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -34,6 +36,20 @@ slime.addEventListener("click", () => {clickAnimation(); clickSlime();});
 save.addEventListener('click', () => { storage(); snackbar("Progression sauvegardée");} );
 CurseurHtml.addEventListener('click', () => { if (CurseurHtml.classList.contains("rich")) { buyCurseur()} });
 UpgradeHtml.addEventListener('click', () => { if (UpgradeHtml.classList.contains("rich")) { buyUpgrade()} });
+
+document.getElementById('settings').addEventListener('click', () => {
+    modale.showModal();   // ouvre en mode modal
+});
+
+document.getElementById('btnFermer').addEventListener('click', () => {
+    modale.close();       // ferme la modale
+});
+
+document.getElementById('save-config').addEventListener('click', setConfig)
+
+for (let i = 0; i < backgrounds.length; i++) {
+    backgrounds[i].addEventListener('click', () => {selectBackground(i)})
+}
 
 function clickSlime() {
     gel += gelpc;
@@ -103,13 +119,6 @@ function areYouPoor(){
     }
 }
 
-const secret = document.getElementById("secret");
-secret.addEventListener("click", secretf)
-function secretf() {
-    const body = document.querySelector("body")
-    body.classList.toggle("secretback")
-}
-
 function CalculPrixCurseur() {
     const base = 50;
     const alpha = 0.25;
@@ -142,6 +151,32 @@ function snackbar(message) {
     snackbar.className = "show";
     setTimeout(function () { snackbar.className = snackbar.className.replace("show", ""); }, 2000);
 } 
+
+function selectBackground(img) {
+    for (let i = 0; i < backgrounds.length; i++) {
+        if (i == img) {
+            backgrounds[i].classList.add("selected")
+        }
+        else { backgrounds[i].classList.remove("selected") }
+    }
+}
+
+function setConfig(){
+    let img = document.querySelector(".selected").getAttribute("name");
+    document.querySelector("body").className = img;
+    let shopname = document.querySelector("#shopname").value;
+    if (shopname == "") { shopname = "Slime's forest";}
+    let boutique = document.querySelector("#NomBoutique");
+    boutique.innerHTML = shopname;
+}
+
+const secret = document.getElementById("secret");
+secret.addEventListener("click", secretf)
+function secretf() {
+    const body = document.querySelector("body")
+    body.classList.toggle("secretback")
+}
+
 
 //#region code took online to make particles appear on click
 const canvas = document.getElementById('particleCanvas');
