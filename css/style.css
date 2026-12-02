@@ -42,13 +42,13 @@ body {
     height: 80%;
     margin: 15% auto 5% auto;
     #nb-gel {
-        font-size: 2em;
+        font-size: 4em;
         color: rgb(69, 69, 174);
         font-weight: bold;
     }
     div{
         text-align: center;
-        font-size: 1.3rem;
+        font-size: 2rem;
     }
     img{
         width: 70%;
@@ -82,11 +82,11 @@ hr {
 
 .shop{
     display: grid;
-    grid-template: 75px / 1fr 4fr 1fr ;
+    grid-template: 100% / 1fr 4fr 1fr ;
     align-items: center;
-    height: 75px;
+    height: 25%;
     img {
-        height: inherit;
+        width: 100%;
     }
     border: 2px solid rgb(153, 153, 153);
     border-radius: 15px;
@@ -106,17 +106,22 @@ hr {
 }
 
 .shop-text{
-    font-size: 1.25em;
+    font-size: 2rem;
     font-weight:300;
 }
 
 .nb{
-    font-size: 3em;
+    font-size: 4.5rem;
     color: rgb(84, 33, 132);
 }
 
 .prix{
     color: rgb(83, 16, 119);
+    font-size: 1.5rem;
+}
+
+#NomBoutique {
+    font-size: 3.5rem;
 }
 
 .secretback{
